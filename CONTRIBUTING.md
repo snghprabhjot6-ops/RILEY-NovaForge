@@ -2,6 +2,31 @@
 
 Thank you for helping Riley grow.
 
+## Project Contributors
+
+Riley is built and maintained by the core **NovaForge** contributors:
+
+<table>
+  <tr>
+    <td align="center" width="220">
+      <a href="https://github.com/shivasharma12342012-commits">
+        <img src="https://avatars.githubusercontent.com/u/293064515?v=4&s=200" width="115" height="115" alt="Shiva Sharma profile picture" /><br />
+        <sub><b>Shiva Sharma</b></sub>
+      </a><br />
+      <sub><code>@shivasharma12342012-commits</code></sub><br />
+      <sub>Co-Founder &amp; Lead Developer</sub>
+    </td>
+    <td align="center" width="220">
+      <a href="https://github.com/snghprabhjot6-ops">
+        <img src="https://avatars.githubusercontent.com/u/306808678?v=4&s=200" width="115" height="115" alt="Prabhjot Singh profile picture" /><br />
+        <sub><b>Prabhjot Singh</b></sub>
+      </a><br />
+      <sub><code>@snghprabhjot6-ops</code></sub><br />
+      <sub>Co-Founder &amp; Maintainer</sub>
+    </td>
+  </tr>
+</table>
+
 ## Before changing code
 
 1. Open an issue describing the bug or proposal.
