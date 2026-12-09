@@ -135,7 +135,7 @@ async function streamApi(path, body, onEvent, signal) {
     if (error.name === "AbortError") throw error;
     throw new Error("Riley is disconnected. Check that the launcher window is still open, then reload.");
   }
-  if (!response.ok || !response.body) {
+  if (!response.ok) {
     let data = {};
     try {
       data = await response.json();
@@ -143,6 +143,12 @@ async function streamApi(path, body, onEvent, signal) {
       data = {};
     }
     throw new Error(data.error || "Something went wrong. Please try again.");
+  }
+  // Older browsers and test environments without streaming: read the whole reply at once.
+  if (!response.body || typeof response.body.getReader !== "function" || typeof TextDecoder === "undefined") {
+    const text = await response.text();
+    for (const line of text.split("\n")) if (line.trim()) onEvent(JSON.parse(line));
+    return;
   }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -486,9 +492,10 @@ function renderMessages() {
 
 /* While streaming, only the growing reply is re-rendered, at most once per frame. */
 let pendingFrame = 0;
+const nextFrame = window.requestAnimationFrame ? (f) => window.requestAnimationFrame(f) : (f) => setTimeout(f, 16);
 function updateStreamingNode(m) {
   if (pendingFrame) return;
-  pendingFrame = requestAnimationFrame(() => {
+  pendingFrame = nextFrame(() => {
     pendingFrame = 0;
     if (!m.node) return;
     const stick = isNearBottom();
