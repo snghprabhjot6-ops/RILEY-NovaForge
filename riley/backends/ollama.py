@@ -26,10 +26,6 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-# One shared opener: never use environment proxies and never follow redirects,
-# so local conversations cannot be forwarded anywhere else.
-_OPENER = build_opener(ProxyHandler({}), NoRedirect())
-
 _NETWORK_ERRORS = (URLError, HTTPException, OSError, ValueError, KeyError, TypeError, AttributeError)
 
 
@@ -40,7 +36,9 @@ def open_ollama(url: str, payload: dict | None = None, timeout: float = 120):
     else:
         request = Request(url, data=json.dumps(payload).encode(), method="POST",
                           headers={"Content-Type": "application/json"})
-    return _OPENER.open(request, timeout=timeout)
+    # Never use environment proxies and never follow redirects, so local conversations
+    # cannot be forwarded anywhere else. Built per call so tests can replace build_opener.
+    return build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=timeout)
 
 
 def read_json_lines(response) -> Iterator[dict]:
